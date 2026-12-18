@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "game-lobby-v12-dictionary";
+const CACHE_NAME = "game-lobby-v13-logo";
 
 const ARQUIVOS = [
   "./",
@@ -32,7 +32,8 @@ const ARQUIVOS = [
   "./lobby.css",
   "./manifest.json",
   "./icone-192.png",
-  "./icone-512.png"
+  "./icone-512.png",
+  "./apple-touch-icon.png"
 ];
 
 self.addEventListener("install", evento => {

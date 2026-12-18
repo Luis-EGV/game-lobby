@@ -1,0 +1,6 @@
+export function shuffle(list, rng=Math.random){const a=[...list];for(let i=a.length-1;i>0;i--){let j=Math.floor(rng()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a}
+export function normalize(t){return t.normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim()}
+export function validDefinition(t){return typeof t==='string'&&t.trim().length>=5&&t.trim().length<=240}
+export function makeOptions(ids,defs,truth,truthId){if(!ids.every(id=>validDefinition(defs[id]?.text)))throw Error('Aguardando todas as definições.');const entries=ids.map(id=>({id:defs[id].id,text:defs[id].text.trim(),author:id}));entries.push({id:truthId,text:truth,author:null});if(new Set(entries.map(x=>x.id)).size!==entries.length)throw Error('Identificadores duplicados. Reinicie a partida.');return shuffle(entries)}
+export function scoreRound(ids,options,votes){const by=Object.fromEntries(options.map(x=>[x.id,x]));const points=Object.fromEntries(ids.map(x=>[x,0]));for(const voter of ids){const opt=by[votes[voter]];if(!opt||opt.author===voter)throw Error('Voto ausente ou inválido.');if(opt.author===null)points[voter]+=3;else points[opt.author]+=1}return points}
+export function newId(){return Array.from(crypto.getRandomValues(new Uint8Array(16)),x=>x.toString(16).padStart(2,'0')).join('')}

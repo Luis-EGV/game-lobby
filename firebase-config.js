@@ -1,0 +1,1 @@
+export const firebaseConfig={apiKey:'AIzaSyCMnFwhaRaV14-g77vL0TtBG8oi3Z7iwcQ',authDomain:'game-lobby-3d432.firebaseapp.com',databaseURL:'https://game-lobby-3d432-default-rtdb.firebaseio.com',projectId:'game-lobby-3d432',storageBucket:'game-lobby-3d432.firebasestorage.app',messagingSenderId:'500033425553',appId:'1:500033425553:web:d105e4f8a7b731528d2f30'};

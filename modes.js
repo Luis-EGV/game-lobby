@@ -7,7 +7,7 @@ function refreshConnection(){
  link.classList.toggle('mode-disabled',!online);
  });
  const message=document.getElementById('online-message');
- if(message) message.textContent=online?'Multiplayer em preparação. É necessário configurar o Firebase e implementar a sincronização.':'Sem internet. Conecte-se para acessar o modo online.';
+ if(message) message.textContent=online?'Crie uma sala ou entre com o código de um amigo.':'Sem internet. Conecte-se para acessar o modo online.';
 }
 document.querySelectorAll('.online-mode').forEach(link=>link.addEventListener('click',e=>{if(!navigator.onLine)e.preventDefault();}));
 window.addEventListener('online',refreshConnection);window.addEventListener('offline',refreshConnection);refreshConnection();

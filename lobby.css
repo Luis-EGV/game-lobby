@@ -17,3 +17,37 @@
 @media(max-width:380px){.game-toolbar{gap:8px}.game-back{font-size:12px}.game-toolbar .howto-top summary{font-size:12px;padding:9px}}
 .online-colors{display:grid;grid-template-columns:repeat(20,minmax(0,1fr));gap:2px;width:100%}.online-colors button{min-width:0!important;width:100%!important;aspect-ratio:1;padding:0!important;margin:0!important;border:0;border-radius:2px}.online-colors .chosen{outline:2px solid white;z-index:1}.online-error{color:#fca5a5;overflow-wrap:anywhere}
 .dict-word{padding:20px 10px;background:#29263e;color:#d8c7ff;border-radius:12px;overflow-wrap:anywhere;letter-spacing:.02em}.dict-option{display:block;width:100%;box-sizing:border-box;text-align:left;padding:14px;background:#292d44;color:#fff;border:1px solid #44485c;border-radius:12px;overflow-wrap:anywhere}.dict-option p{margin:6px 0;font-size:13px}.dict-correct{border-color:#4ade80;background:#17452e}.mode-panel textarea,.mode-panel select{display:block;width:100%;box-sizing:border-box;padding:12px;background:#111421;color:#fff;border:1px solid #44485c;border-radius:10px;margin:8px 0}.mode-panel textarea{min-height:105px;resize:vertical}.mode-panel label{display:block}.mode-panel .dict-option:disabled{opacity:.55}
+
+/* Online: keep the room and the game in distinct screens, with a compact mobile layout. */
+.online-shell{padding:clamp(12px,3vw,24px);max-width:760px;gap:10px;min-width:0;animation:none}
+.online-shell h1,.online-shell h2,.online-shell h3{margin:8px 0;font-size:clamp(18px,4vw,23px)}
+.online-shell p{margin:4px 0;line-height:1.45}
+.online-room-caption{color:#c4b5fd;font-weight:700;font-size:14px;letter-spacing:.03em;text-align:left}
+.online-tabs{display:grid;grid-template-columns:1fr 1fr;gap:5px;padding:4px;background:#101321;border:1px solid #34374e;border-radius:12px}
+.online-shell .online-tab{margin:0!important;width:100%;min-height:42px;background:transparent;color:#c4c6d5;transform:none}
+.online-shell .online-tab[aria-pressed=true]{background:#7c3aed;color:#fff}
+.online-shell .online-tab:disabled{opacity:.45}
+.online-screen{display:flex;flex-direction:column;gap:10px;min-width:0;text-align:center}
+.online-shell .online-screen>button{margin:0;width:100%;min-height:44px}
+.online-shell .secondary-action{background:#292d44;color:#e3dcff;border:1px solid #454963}
+.online-player{padding:10px 12px;background:#25283b;border-radius:9px;text-align:left;overflow-wrap:anywhere}
+.online-shell .online-hint{color:#c4c6d5;font-size:14px}
+.online-shell .online-clue{background:#29263e;border:1px solid #665095;border-radius:12px;padding:10px;overflow-wrap:anywhere;color:#e2d6ff}
+.online-shell .color-controls{display:flex;justify-content:space-between;align-items:center;gap:8px;font-weight:bold;font-size:13px;text-align:left}
+.online-shell .color-controls button{margin:0;padding:8px 12px;white-space:nowrap;font-size:12px}
+.color-scroll{width:100%;overflow-x:auto;overscroll-behavior-x:contain;padding:4px 0 8px;box-sizing:border-box}
+.color-grid{display:grid;grid-template-columns:18px repeat(20,minmax(12px,1fr));gap:2px;min-width:300px;width:100%;align-items:center}
+.color-grid.enlarged{min-width:690px}
+.color-axis{font-size:10px;color:#c4c6d5;text-align:center;line-height:1}
+.online-shell .color-cell{position:relative;display:grid;place-items:center;width:100%;aspect-ratio:1;min-width:0;padding:0!important;margin:0!important;border:1px solid #0004;border-radius:3px;box-sizing:border-box}
+.online-shell button.color-cell:hover:not(:disabled){transform:none;outline:2px solid #fff;z-index:1}
+.color-cell.chosen-cell,.color-cell.correct-cell{outline:2px solid white;outline-offset:0;z-index:2}
+.color-cell.correct-cell::after{content:'✓';position:absolute;top:-5px;right:-3px;color:#111;background:#fff;border-radius:50%;font-size:9px;line-height:12px;width:12px;height:12px;z-index:3}
+.guess-mark{background:#111827;color:#fff;font-size:clamp(8px,1.8vw,12px);line-height:1;min-width:12px;min-height:12px;display:grid;place-items:center;border-radius:50%;border:1px solid #fff;box-sizing:border-box;font-weight:bold;z-index:1}
+.marked-cell{outline:1px solid #111}
+.guess-legend{display:grid;gap:6px;text-align:left}
+.guess-row,.selection-preview{display:flex;align-items:center;gap:8px;background:#25283b;border-radius:9px;padding:8px;font-size:13px;text-align:left;overflow-wrap:anywhere}
+.guess-number{flex:0 0 23px;height:23px;background:#101321;border-radius:50%;display:grid;place-items:center;font-weight:bold}
+.guess-swatch{display:inline-block;width:28px;height:28px;flex:0 0 28px;border:1px solid #ffffff80;border-radius:6px}
+.online-shell .cn-board{margin:4px 0}
+@media(max-width:480px){body:has(.online-shell) .container{padding:18px 12px}.online-shell .color-grid{grid-template-columns:14px repeat(20,minmax(12px,1fr));gap:1px}.online-shell .color-grid.enlarged{gap:3px}.online-shell .cn-card{min-height:52px}}

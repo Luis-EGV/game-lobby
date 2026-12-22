@@ -1,4 +1,5 @@
-export const root=document.querySelector('#dict-app');
+export let root=document.querySelector('#dict-app');
+export function setRoot(element){root=element}
 export function el(tag,text='',parent=root){let e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
 export function button(text,fn,parent=root,disabled=false){let e=el('button',text,parent);e.type='button';e.disabled=disabled;e.onclick=fn;return e}
 export function field(tag,label,value='',parent=root){let l=el('label',label,parent),e=el(tag,'',l);e.value=value;return e}

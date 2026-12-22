@@ -1,5 +1,5 @@
 
-const CACHE_NAME = "game-lobby-v13-logo";
+const CACHE_NAME = "game-lobby-v14-online-flow";
 
 const ARQUIVOS = [
   "./",
@@ -15,6 +15,7 @@ const ARQUIVOS = [
   "./dictionary-online.js",
 
   "./online.js",
+  "./online-layout.js",
   "./online-banks.js",
   "./firebase-config.js",
   "./cores-local.html",
